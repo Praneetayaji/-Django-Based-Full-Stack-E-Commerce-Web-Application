@@ -1,0 +1,54 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block title %}Profile{% endblock title %}
+
+{% block main-content %}
+<div class="container my-4">
+    <div class="row">
+        
+        <div class="col-sm-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Welcome {{ request.user.username }}</h5>
+                    <a href="{% url 'profile' %}" class="btn btn-primary btn-sm d-block my-2">Profile</a>
+                    <a href="{% url 'address' %}" class="btn btn-primary btn-sm d-block">Address</a>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="col-sm-9">
+            <h4 class="mb-3">Profile</h4>
+            <form method="post" class="shadow-sm p-3 border rounded" style="max-width: 500px;">
+                {% csrf_token %}
+                <div class="mb-2">
+                    {{ form.name.label_tag }}
+                    {{ form.name }}
+                </div>
+                <div class="mb-2">
+                    {{ form.locality.label_tag }}
+                    {{ form.locality }}
+                </div>
+                <div class="mb-2">
+                    {{ form.city.label_tag }}
+                    {{ form.city }}
+                </div>
+                <div class="mb-2">
+                    {{ form.mobile.label_tag }}
+                    {{ form.mobile }}
+                </div>
+                <div class="mb-2">
+                    {{ form.zipcode.label_tag }}
+                    {{ form.zipcode }}
+                </div>
+                <div class="mb-2">
+                    {{ form.state.label_tag }}
+                    {{ form.state }}
+                </div>
+                <button type="submit" class="btn btn-sm btn-primary">Save</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock main-content %}

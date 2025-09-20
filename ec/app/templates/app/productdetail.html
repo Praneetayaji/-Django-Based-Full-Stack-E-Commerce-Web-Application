@@ -1,0 +1,24 @@
+{% extends 'app/base.html' %}
+{% block main-content %}
+<div class="container">
+    <div class="row justify-content-between">
+        <div class="col-lg-5 mt-5">
+            <img src="{{ product.product_image.url }}" class="img-fluid" alt="{{ product.title }}">
+        </div>
+        <div class="col-lg-5">
+            <h1>{{ product.title }}</h1>
+            <h5>Rs. {{ product.discounted_price }}</h5>
+            <small class="text-muted"><del>Rs. {{ product.selling_price }}</del></small>
+            <h4>Product Features</h4>
+            <ul>
+                <li>{{ product.description }}</li>
+            </ul>
+
+            <a href="{% url 'add_to_wishlist' product.id %}" class="btn btn-outline-secondary">Add to Wishlist</a>
+            <a href="{% url 'add-to-cart' product.id %}" class="btn btn-primary">Add to Cart</a>
+
+            <a href="{% url 'buy_now' product.id %}" class="btn btn-warning">Buy Now</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

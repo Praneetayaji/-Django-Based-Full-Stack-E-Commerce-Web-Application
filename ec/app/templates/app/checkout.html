@@ -1,0 +1,110 @@
+{% extends "app/base.html" %}
+{% load static %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block main-content %}
+<div class="container my-5">
+  <div class="row g-4">
+
+    
+    <div class="col-md-6">
+      <h4 class="mb-3">Select Shipping Address</h4>
+      <hr>
+
+      {% if addresses %}
+        <form id="myform">
+          {% csrf_token %}
+          {% for addr in addresses %}
+            <div class="card mb-2">
+              <div class="card-body">
+                <label class="d-flex gap-3 align-items-start">
+                  <input type="radio" name="custid" value="{{ addr.id }}" {% if forloop.first %}checked{% endif %}>
+                  <div>
+                    <strong>{{ addr.name|default:addr.user.get_full_name|default:addr.user.username }}</strong><br>
+                    {{ addr.locality }}, {{ addr.city }}, {{ addr.state }} - {{ addr.zipcode }}<br>
+                    {% if addr.mobile %}Phone: {{ addr.mobile }}{% endif %}
+                  </div>
+                </label>
+              </div>
+            </div>
+          {% endfor %}
+        </form>
+      {% else %}
+        <p>No saved addresses. Please add one in your profile.</p>
+      {% endif %}
+    </div>
+
+    
+    <div class="col-md-6">
+      <h4 class="mb-3">Order Summary</h4>
+      <hr>
+
+      {% if cart_items %}
+        <ul class="list-group mb-3">
+          {% for item in cart_items %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <div class="d-flex align-items-center gap-3">
+                {% if item.product.product_image %}
+                  <img src="{{ item.product.product_image.url }}" alt="{{ item.product.title }}" width="60" height="60" class="rounded">
+                {% endif %}
+                <div>
+                  <div>{{ item.product.title }}</div>
+                  <small class="text-muted">Qty: {{ item.quantity }}</small>
+                </div>
+              </div>
+              <span>₹ {{ item.total_cost }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+
+        <div class="d-flex justify-content-between">
+          <strong>Total:</strong>
+          <strong>₹ {{ total_amount }}</strong>
+        </div>
+
+        <div class="text-end mt-3">
+          
+          <button id="rzp-button1" type="button" class="btn btn-warning mt-3 px-5 fw-bold">
+            Pay with Razorpay
+          </button>
+        </div>
+      {% else %}
+        <p>Your cart is empty.</p>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block payment-gateway %}
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+var options = {
+    "key": "{{ razorpay_merchant_key }}",  
+    "amount": "{{ razoramount }}",         
+    "currency": "INR",
+    "name": "Neel Products",
+    "description": "Purchase Product",
+    "order_id": "{{ order_id }}",          
+    "handler": function (response){
+        var form = document.getElementById("myform");
+        var cust_id = form.elements["custid"].value;
+        window.location.href = `http://localhost:8000/paymentdone?order_id=${response.razorpay_order_id}&payment_id=${response.razorpay_payment_id}&cust_id=${cust_id}`;
+    },
+    "theme": { "color": "#3399cc" }
+};
+
+var rzp1 = new Razorpay(options);
+
+rzp1.on('payment.failed', function (response){
+    alert(response.error.description);
+});
+
+document.getElementById('rzp-button1').onclick = function(e){
+    rzp1.open();
+    e.preventDefault();
+}
+</script>
+{% endblock payment-gateway %}

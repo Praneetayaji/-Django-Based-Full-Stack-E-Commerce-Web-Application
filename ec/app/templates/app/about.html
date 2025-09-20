@@ -1,0 +1,48 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block title %}About{% endblock title%}
+{% block banner-slider %}
+ <div id="carouselExampleSlidesOnly" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="{% static 'app/images/banner/b1.jpg' %}" class="d-block w-100" alt="banner image">
+    </div>
+    <div class="carousel-item">
+      <img src="{% static 'app/images/banner/b2.jpg' %}" class="d-block w-100" alt="banner image">
+    </div>
+    <div class="carousel-item">
+      <img src="{% static 'app/images/banner/b3.jpg' %}" class="d-block w-100" alt="banner image">
+    </div>
+    <div class="carousel-item">
+      <img src="{% static 'app/images/banner/b4.jpg' %}" class="d-block w-100" alt="banner image">
+    </div>
+    </div>
+  </div>
+</div>
+{% endblock banner-slider %} 
+
+{% block main-content %}
+<div class="container mt-3">
+    <br>
+    <h2 class="text-center">About us</h2>
+    <br>
+    <div class="row container">
+        <p class="fs-4 text-center">Our mission at Dairy Delights is to provide fresh, high-quality dairy products that bring health and happiness to every household. With a commitment to excellence and sustainability, we carefully source our milk and craft each product with utmost care, from creamy milkshakes to rich ghee and wholesome paneer. Our focus on quality, hygiene, and customer satisfaction ensures that every product you enjoy is both nutritious and delicious. At Dairy Delights, we believe in nourishing families while preserving the goodness of nature.</p>
+    </div>
+    <br><br>
+    <h2 class="text-center">Mission</h2>
+    <br>
+    <div class="row container">
+        <p class="fs-4 text-center">To provide fresh, high-quality dairy products that are safe, nutritious, and delicious.
+
+To promote health and wellness through sustainably sourced and carefully crafted dairy offerings.
+
+To ensure customer satisfaction by maintaining transparency, hygiene, and excellence in every product.
+
+To innovate and expand our product range while preserving the natural goodness of dairy.
+
+To support local farmers and communities by sourcing ingredients responsibly.</p>
+        </div>
+
+</div>
+{% endblock main-content %}
